@@ -1,6 +1,6 @@
 
 provider "vault" {
-  address = "http://44.193.145.136:8200"
+  address = "http://localhost:8200"
 }
 
 # Fetch the secrets ephemerally (in-memory only)

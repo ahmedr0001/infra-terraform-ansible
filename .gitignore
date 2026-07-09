@@ -1,14 +1,47 @@
-# Ignore local Terraform directories and plugins
-.terraform/
-.terraform.lock.hcl
 
-# Ignore any local state files left over from bootstrap
+# Local .terraform directories
+.terraform/
+
+# Terraform state files
 *.tfstate
+*.tfstate.*
 *.tfstate.backup
 
-# Ignore any sensitive variable files
+# Crash log
+crash.log
+
+# Expose override files and CLI configuration
+override.tf
+override.tf.json
+*_override.tf
+
+# Sensitive variable files
 *.tfvars
 *.tfvars.json
+terraform.tfvars
+terraform.tfvars.json
 
-# Ignore Vault tokens or environment files if you created any
+# Terraform plan output
+*.tfplan
+
+# Lock file (optional to ignore if you want to commit it)
+.terraform.lock.hcl
+
+# CLI configuration
+.terraformrc
+terraform.rc
+
+# Ignore any IDE/editor temp files
+*.swp
+*~
+.vscode/
+.idea/
+
+# Ignore plan files and backups
+*.backup
+
+# MacOS
+.DS_Store
+
+# Environment files
 .env
