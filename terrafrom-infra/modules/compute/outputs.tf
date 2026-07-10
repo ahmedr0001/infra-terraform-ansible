@@ -1,14 +1,17 @@
-output "frontend_public_ip" {
-  description = "The public IP address of the frontend server"
-  value       = aws_instance.frontend.public_ip
+#load balancer link
+output "alb_dns_name" {
+  description = "The DNS name of the ALB"
+  value       = aws_lb.alb.dns_name
 }
 
-output "backend_private_ip" {
-  description = "The private IP address of the backend server"
-  value       = aws_instance.backend.private_ip
+
+output "ec2_private_ips" {
+  description = "The private IP addresses of the EC2 instances"
+  value       = aws_instance.app[*].private_ip #automaticallly get the private IPs of all the instances in the app module
 }
 
-output "database_private_ip" {
-  description = "The private IP address of the database server"
-  value       = aws_instance.database.private_ip
+#rds database endpoint link
+output "rds_endpoint" {
+  description = "The endpoint of the RDS database instance"
+  value       = aws_db_instance.db.endpoint
 }

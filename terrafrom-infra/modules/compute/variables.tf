@@ -1,26 +1,25 @@
-variable "public_subnet_id" {
+variable "vpc_id" {
   type        = string
-  description = "ID of the public subnet for the frontend"
+  description = "ID of the VPC"
 }
 
-variable "private_app_subnet_id" {
-  type        = string
-  description = "ID of the private app subnet for the backend"
+variable "public_subnet_ids" {
+  type        = list(string)
+  description = "List of IDs of the public subnets for the frontend"
+}
+variable "app_subnet_ids" {
+  type        = list(string)
+  description = "List of IDs of the app subnets for the backend"
 }
 
-variable "private_db_subnet_id" {
+variable "alb_sg_id" {
   type        = string
-  description = "ID of the private db subnet for the database"
+  description = "ID of the ALB security group"
 }
 
-variable "frontend_sg_id" {
+variable "ec2_sg_id" {
   type        = string
-  description = "ID of the frontend security group"
-}
-
-variable "backend_sg_id" {
-  type        = string
-  description = "ID of the backend security group"
+  description = "ID of the EC2 security group"
 }
 
 variable "db_sg_id" {
@@ -38,4 +37,10 @@ variable "ami_id" {
   type        = string
   description = "The AMI ID for the EC2 instances"
   default     = "ami-091138d0f0d41ff90"
+}
+
+variable "db_subnet_ids" {
+  type        = list(string)
+  description = "List of IDs of the database subnets for the RDS instance"
+  
 }
