@@ -19,3 +19,8 @@ output "db_subnet_ids" {
   description = "List of db subnet IDs"
   value       = [for key, subnet in var.subnets : aws_subnet.this[key].id if subnet.subnet_type == "db"]
 }
+
+output "vpc_id" {
+  description = "The ID of the VPC"
+  value       = aws_vpc.main.id
+}

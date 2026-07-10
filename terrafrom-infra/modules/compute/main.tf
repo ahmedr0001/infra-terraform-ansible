@@ -71,12 +71,12 @@ resource "aws_instance" "app" {
 
 #create a database subnet group to specify the subnets for the RDS instance
 resource "aws_db_subnet_group" "db_subnet_group" {
-  name       = "3tier-db-subnet-group"
+  name       = "tier3-db-subnet-group"
   
   subnet_ids = var.db_subnet_ids 
 
   tags = {
-    Name = "3tier-db-subnet-group"
+    Name = "tier3-db-subnet-group"
   }
 }
 
