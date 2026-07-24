@@ -1,0 +1,25 @@
+---
+# tasks file for roles/nginx
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name : start nginx service
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+
+#template file for index.html used to create index.html file in /var/www/html
+- name: Create index.html from template
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
