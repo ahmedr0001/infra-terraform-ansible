@@ -10,6 +10,17 @@ module "network" {
 module "security" {
   source = "./modules/security"
     vpc_id = module.network.vpc_id
+    bastion_sg_id = module.bastion.bastion_sg_id
+
+}
+
+module "bastion" {
+  source = "./modules/bastion"
+
+  vpc_id        = module.network.vpc_id
+  public_subnet = module.network.public_subnet_ids[0]
+  ami_id        = var.ami_id
+  key_name      = aws_key_pair.main.key_name
 }
 
 # Create a key pair for EC2 instances before launching them. This key pair will be used to SSH into the instances.
@@ -41,3 +52,15 @@ module "compute" {
   key_name          = aws_key_pair.main.key_name
 }
 
+
+
+
+#generate ansible inventory file 
+resource "local_file" "ansible_inventory" {
+  content = templatefile("${path.module}/inventory.tpl", {
+    app_private_ips  = module.compute.ec2_private_ips
+    bastion_public_ip = module.bastion.bastion_instance_public_ip
+
+  })
+  filename = "${path.module}/../Ansible/inventory.ini"
+}

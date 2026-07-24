@@ -29,7 +29,7 @@ resource "aws_security_group" "alb_sg" {
 
 resource "aws_security_group" "ec2_sg" {
   name        = "3tier-ec2-sg"
-  description = "Allow Web traffic from ALB and SSH from Admin IP"
+  description = "Allow Web traffic from ALB and SSH from bastion server"
   vpc_id      = var.vpc_id
 
   # Web traffic coming ONLY from the ALB
@@ -44,12 +44,12 @@ resource "aws_security_group" "ec2_sg" {
     }
   }
 
-  # SSH traffic coming ONLY from your Admin IP
+  # SSH traffic coming ONLY from the Bastion server
   ingress {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # this need to be changed to your admin IP address for security reasons
+    security_groups = [var.bastion_sg_id] # Direct reference to the Bastion SG
   }
 
   egress {
